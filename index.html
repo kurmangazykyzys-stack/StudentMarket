@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>StudentMarket</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #f8f6f0;
+      color: #20352c;
+    }
+
+    header {
+      background: #20352c;
+      color: white;
+      padding: 20px;
+      text-align: center;
+    }
+
+    nav {
+      padding: 15px;
+      text-align: center;
+      background: white;
+    }
+
+    nav a {
+      margin: 10px;
+      color: #20352c;
+      text-decoration: none;
+    }
+
+    .hero {
+      text-align: center;
+      padding: 60px 20px;
+    }
+
+    .hero h1 {
+      font-size: 38px;
+    }
+
+    button {
+      background: #20352c;
+      color: white;
+      border: none;
+      padding: 12px 20px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    .products {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 20px;
+      padding: 20px;
+    }
+
+    .product {
+      background: white;
+      padding: 20px;
+      border-radius: 12px;
+      width: 220px;
+      text-align: center;
+    }
+
+    footer {
+      background: #20352c;
+      color: white;
+      text-align: center;
+      padding: 20px;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h2>StudentMarket</h2>
+  <p>Всё необходимое студентам</p>
+</header>
+
+<nav>
+  <a href="#">Главная</a>
+  <a href="#catalog">Каталог</a>
+  <a href="#about">О нас</a>
+  <a href="#contacts">Контакты</a>
+</nav>
+
+<section class="hero">
+  <h1>Добро пожаловать в StudentMarket!</h1>
+  <p>Полезные товары для учёбы и повседневной жизни по доступным ценам.</p>
+  <button onclick="document.getElementById('catalog').scrollIntoView()">
+    Посмотреть товары
+  </button>
+</section>
+
+<section id="catalog">
+  <h2 style="text-align:center">Наши товары</h2>
+
+  <div class="products">
+    <div class="product">
+      <h3>Тетрадь</h3>
+      <p>Удобная тетрадь для учёбы</p>
+      <p>500 ₸</p>
+      <button onclick="addToCart('Тетрадь', 500)">
+        В корзину
+      </button>
+    </div>
+
+    <div class="product">
+      <h3>Ручка</h3>
+      <p>Ручка для ежедневных записей</p>
+      <p>300 ₸</p>
+      <button onclick="addToCart('Ручка', 300)">
+        В корзину
+      </button>
+    </div>
+
+    <div class="product">
+      <h3>Блокнот</h3>
+      <p>Блокнот для заметок</p>
+      <p>1200 ₸</p>
+      <button onclick="addToCart('Блокнот', 1200)">
+        В корзину
+      </button>
+    </div>
+  </div>
+</section>
+
+<section style="text-align:center; padding:30px">
+  <h2>Корзина</h2>
+  <p id="cart">Корзина пуста</p>
+  <p id="total">Итого: 0 ₸</p>
+</section>
+
+<section id="about" style="text-align:center; padding:30px">
+  <h2>О нас</h2>
+  <p>StudentMarket — магазин доступных товаров для студентов.</p>
+</section>
+
+<section id="contacts" style="text-align:center; padding:30px">
+  <h2>Контакты</h2>
+  <p>Email: studentmarket@example.com</p>
+  <p>Instagram: StudentMarket</p>
+</section>
+
+<footer>
+  <p>© 2026 StudentMarket</p>
+</footer>
+
+<script>
+  let cartItems = [];
+  let total = 0;
+
+  function addToCart(name, price) {
+    cartItems.push(name);
+    total += price;
+
+    document.getElementById("cart").textContent =
+      "Товары: " + cartItems.join(", ");
+
+    document.getElementById("total").textContent =
+      "Итого: " + total + " ₸";
+  }
+</script>
+
+</body>
+</html>
